@@ -33,12 +33,37 @@ What the paper says about these data:
 ```python
 import numpy as np
 
-np.random.seed(42)
-for column in columns:                      # Age, BMI, ..., WOMAC (left to right in the sheet)
-    for (mean, sd) in printed[column]:      # fallers, then non-fallers (Tables 1 and 2)
-        x = np.random.normal(0, 1, 64)
-        x = (x - x.mean()) / x.std(ddof=1)  # sample mean 0, sample SD 1
-        values = np.round(mean + sd * x, 2) # the 64 sheet values of this column and group
+N = 64  # participants per group (64 fallers, then 64 non-fallers)
+
+# column: ((faller mean, SD), (non-faller mean, SD)) as printed in Tables 1 and 2
+printed = {
+    "Age":           ((74.21, 5.34),     (71.13, 4.76)),      # Table 1
+    "BMI":           ((29.83, 4.12),     (27.56, 3.77)),      # Table 1
+    "Comorbidities": ((2.18, 1.01),      (1.67, 0.88)),       # Table 1
+    "IPAQ_MET":      ((1020.45, 345.18), (1213.67, 389.26)),  # Table 1
+    "FES_I":         ((32.45, 5.89),     (26.71, 4.94)),      # Table 1
+    "30s_CST":       ((10.38, 2.71),     (12.75, 2.93)),      # Table 2
+    "FSST":          ((15.62, 4.85),     (12.08, 3.91)),      # Table 2
+    "Gait_Speed":    ((0.83, 0.18),      (1.07, 0.21)),       # Table 2
+    "TUG":           ((13.48, 2.95),     (10.87, 2.46)),      # Table 2
+    "TUG_DT":        ((17.90, 3.42),     (13.42, 3.10)),      # Table 2
+    "FGA":           ((16.45, 4.16),     (20.71, 3.87)),      # Table 2
+    "SPPB":          ((6.83, 1.42),      (8.75, 1.64)),       # Table 2
+    "WOMAC":         ((59.37, 10.34),    (46.23, 9.78)),      # Table 2
+}
+
+np.random.seed(42)                              # one seed, 1,664 draws in order
+sheet = {}
+for column, groups in printed.items():          # the 13 sheet columns, left to right
+    parts = []
+    for mean, sd in groups:                     # fallers, then non-fallers
+        x = np.random.normal(0, 1, N)
+        x = (x - x.mean()) / x.std(ddof=1)      # sample mean 0, sample SD 1
+        parts.append(np.round(mean + sd * x, 2))  # the 64 sheet values of this column and group
+    sheet[column] = np.concatenate(parts)       # 128 rows: 64 Faller, then 64 Non-Faller
+
+for column, values in sheet.items():
+    print(column, values)
 ```
 
 - **Stream positions.** The 26 blocks of 64 are consecutive: positions 0–63 are the Age fallers, 64–127 the Age non-fallers, 128–191 the BMI fallers, and so on to 1600–1663 (WOMAC non-fallers). One seed, 1,664 draws, no gaps.
