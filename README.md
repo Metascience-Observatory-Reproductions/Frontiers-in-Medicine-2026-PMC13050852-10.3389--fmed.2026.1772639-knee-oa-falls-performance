@@ -11,6 +11,10 @@
 
 Alkhamis BA, Elrefaey BH, Reddy RS, Amin WM, Fayed EM, Albishri JF, Asiri TI, Matiq AA, Fares HM. "Neuromotor frailty phenotype and fall risk in geriatrics with knee osteoarthritis: a cross-sectional analysis of physical therapy performance and psychometric outcomes." *Frontiers in Medicine* 13 (2026), article 1772639. DOI: [10.3389/fmed.2026.1772639](https://doi.org/10.3389/fmed.2026.1772639). Europe PMC: [PMC13050852](https://europepmc.org/article/PMC/PMC13050852).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Table or Dataset
 
 `Table_1.xlsx` is the paper's only supplementary file. Its sheet `RawData` has one row per participant (64 `Faller` rows, then 64 `Non-Faller` rows) and 13 numeric columns: Age, BMI, Comorbidities, IPAQ_MET, FES_I, 30s_CST, FSST, Gait_Speed, TUG, TUG_DT, FGA, SPPB, WOMAC. A second sheet, `Metadata`, describes them (for example SPPB: "Short Physical Performance Battery (score out of 12)", Comorbidities: "Number of reported comorbidities", Data Type "Continuous"). The values are transcribed in `Frontiers-in-Medicine-2026-PMC13050852-10.3389--fmed.2026.1772639-knee-oa-falls-performance.csv`.
@@ -215,7 +219,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "The author(s) declared that financial support was received for this work and/or its publication. This project was supported by Deanship of Research and Graduate Studies, King Khalid University, Project No. GRP/74/46."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
